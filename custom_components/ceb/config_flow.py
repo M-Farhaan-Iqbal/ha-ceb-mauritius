@@ -40,19 +40,23 @@ from .const import (
     DOMAIN,
 )
 
+_PIN_SELECTOR = selector.TextSelector(
+    selector.TextSelectorConfig(type=selector.TextSelectorType.PASSWORD)
+)
+
 REGISTER_SCHEMA = vol.Schema(
     {
         vol.Required(CONF_EMAIL): str,
-        vol.Required(CONF_PIN): str,
+        vol.Required(CONF_PIN): _PIN_SELECTOR,
         vol.Required(CONF_ACCOUNT): str,
     }
 )
 ACTIVATE_SCHEMA = vol.Schema({vol.Required("code"): str})
-REAUTH_SCHEMA = vol.Schema({vol.Required(CONF_PIN): str})
+REAUTH_SCHEMA = vol.Schema({vol.Required(CONF_PIN): _PIN_SELECTOR})
 MANUAL_SCHEMA = vol.Schema(
     {
         vol.Required(CONF_DEVICE_ID): str,
-        vol.Required(CONF_PIN): str,
+        vol.Required(CONF_PIN): _PIN_SELECTOR,
         vol.Required(CONF_ACCOUNT): str,
     }
 )
